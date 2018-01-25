@@ -5,11 +5,14 @@ Welcome to the ijkplayer-track wiki!
 首先在ijkplayer.h中添加两个方法：
 
 /* 获取音轨信息 */
-int             ijkmp_get_audio_track(IjkMediaPlayer *mp);
-void            ijkmp_switch_audio_track(IjkMediaPlayer *mp, int tracksNum, int index);
+
+int ijkmp_get_audio_track(IjkMediaPlayer *mp);
+
+void ijkmp_switch_audio_track(IjkMediaPlayer *mp, int tracksNum, int index);
 
 ijkplayer.c方法实现：
-#pragma mark -- 音轨信息----
+/*  -- 音轨信息----  */
+
 int ijkmp_get_audio_track(IjkMediaPlayer *mp)
 {
     assert(mp);
@@ -31,14 +34,16 @@ void ijkmp_switch_audio_track(IjkMediaPlayer *mp, int tracksNum, int index)
 
 
 ff_ffplay.h中添加两个方法：
+
 // 获取音轨信息
-int       ffp_get_track_info_l(FFPlayer *ffp);
-void      ffp_select_track_l(FFPlayer *ffp, int tracksNum, int index);
+int ffp_get_track_info_l(FFPlayer *ffp);
+void ffp_select_track_l(FFPlayer *ffp, int tracksNum, int index);
 
 
 ff_ffplay.c实现：
 /* 音轨信息 */
 //获取音轨信息
+
 int ffp_get_track_info_l(FFPlayer *ffp)
 {
     if (!ffp)
